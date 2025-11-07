@@ -1,0 +1,5 @@
+{
+  "name": "Hero's Path Oracle",
+  "description": "A mystical web application that draws a random Major Arcana tarot card to provide daily guidance. It features animated card reveals, detailed descriptions, and text-to-speech functionality for an immersive experience.",
+  "requestFramePermissions": []
+}

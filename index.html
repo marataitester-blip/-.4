@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Оракул Пути Героя</title>
+    
+    <!-- PWA meta tags for iOS -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="apple-touch-icon" href="https://cdn.jsdelivr.net/gh/marataitester-blip/tarot/card_back.png">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Custom styles for 3D flip effect -->
+    <style>
+      .preserve-3d {
+        transform-style: preserve-3d;
+      }
+      .perspective {
+        perspective: 1200px;
+      }
+      .backface-hidden {
+        -webkit-backface-visibility: hidden;
+        backface-visibility: hidden;
+      }
+      body {
+        font-family: 'Cormorant Garamond', serif;
+      }
+      h1, .font-cinzel {
+        font-family: 'Cinzel', serif;
+      }
+
+      /* Shimmering dust animation */
+      @keyframes shimmer {
+        0%, 100% { opacity: 0; transform: scale(0.8) translate(var(--tx-start), var(--ty-start)); }
+        50% { opacity: 0.9; transform: scale(1.1) translate(var(--tx-end), var(--ty-end)); }
+      }
+
+      .dust-particle {
+        position: absolute;
+        width: 3px;
+        height: 3px;
+        background: #c7a87b;
+        border-radius: 50%;
+        box-shadow: 0 0 8px #c7a87b, 0 0 12px #c7a87b, 0 0 16px #c7a87b;
+        animation: shimmer 4s infinite ease-in-out;
+      }
+
+      /* Shuffling animation */
+      @keyframes shuffle {
+        0% { transform: translate(0, 0) rotate(0deg); }
+        20% { transform: translate(-80px, -20px) rotate(-15deg); }
+        40% { transform: translate(80px, 20px) rotate(15deg); }
+        60% { transform: translate(-40px, 10px) rotate(-10deg); }
+        80% { transform: translate(40px, -10px) rotate(10deg); }
+        100% { transform: translate(0, 0) rotate(0deg); }
+      }
+
+      .shuffling-card-container {
+        animation: shuffle 1.5s ease-in-out forwards;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/"
+  }
+}
+</script>
+</head>
+  <body>
+    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
